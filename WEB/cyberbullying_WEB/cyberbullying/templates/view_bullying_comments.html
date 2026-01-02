@@ -1,0 +1,82 @@
+{% include 'cybercell_header.html' %}
+<style>
+    body {
+        background-image: url('static/viewuser.jpg'); 
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        justify-items: center;
+    }
+    .card {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background-color: #333;
+        color: white;
+        overflow: hidden;
+    }
+    .card-header {
+        padding: 10px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        background-color: #444;
+        text-align: center;
+    }
+    .card-body {
+        padding: 15px;
+        font-size: 1rem;
+    }
+    .comment {
+        margin-bottom: 10px;
+    }
+    .type {
+        font-style: italic;
+        font-size: 0.9rem;
+        color: #b0b0b0;
+    }
+    .view-button {
+        display: block;
+        text-align: center;
+        background-color: #007bff;
+        color: white;
+        padding: 8px 15px;
+        margin-top: 10px;
+        text-decoration: none;
+        border-radius: 5px;
+        width: 100%;
+    }
+    .view-button:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<br><br><br><br>
+<center>
+    <h1><font color="white"><b>BULLYING COMMENTS</b></font></h1>
+    <br><br> 
+
+    <div class="container card-container">
+        {% for i in data['view'] %}
+            {% if i['type'] == 'bullying' %}
+            <div class="card">
+                <div class="card-header">
+                    Comment by User
+                </div>
+                <div class="card-body">
+                    <div class="comment">{{i['comment']}}</div>
+                    <div class="type">Type: {{i['type']}}</div>
+                    <a href="/view_bullying_user?id={{i['user_id']}}" class="view-button">View User</a>
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+</center>
+<br><br><br><br><br>
+{% include 'footer.html' %}

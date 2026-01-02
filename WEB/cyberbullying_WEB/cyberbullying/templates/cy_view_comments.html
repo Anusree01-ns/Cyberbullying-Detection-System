@@ -1,0 +1,32 @@
+{% include 'cybercell_header.html' %}
+<br><br><br>
+<style>
+    body{background-image: url(static/viewuser.jpg)}
+</style>
+<center>
+<h1><font color="white"><b> COMMENTS</b></font></h1>
+<br><br>
+
+<div class="container">
+    <div class="row">
+        {% for i in data['com'] %}
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="card-title">{{ i['fname'] }} {{ i['lname'] }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Comment:</strong> {{ i['comment'] }}</p>
+                    <p class="card-text"><strong>Type:</strong> {{ i['type'] }}</p>
+                    <p class="card-text"><strong>Place:</strong> {{ i['place'] }}</p>
+                    <p class="card-text"><strong>Phone:</strong> {{ i['phone'] }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</center>
+<br><br><br><br><br>
+{% include 'footer.html' %}

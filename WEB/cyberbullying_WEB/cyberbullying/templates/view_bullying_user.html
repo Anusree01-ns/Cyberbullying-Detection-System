@@ -1,0 +1,74 @@
+{% include 'cybercell_header.html' %}
+<style>
+    body {
+        background-image: url(static/viewuser.jpg);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .card {
+        width: 18rem;
+        margin: 10px;
+        background-color: rgba(156, 155, 155, 0.7); /* Dark background for the card */
+        color: white;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .card-text {
+        margin-bottom: 10px;
+    }
+
+    .card-footer {
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    .card-header {
+        background-color: #131212;
+        padding: 10px;
+        font-size: 1.2rem;
+        text-align: center;
+    }
+</style>
+
+<center>
+    <h1><font color="white"><b>VIEW USERS</b></font></h1>
+    <br><br>
+    <div class="container">
+        {% for i in data['view'] %}
+            <div class="card">
+                <div class="card-header">
+                    {{ i['fname'] }} {{ i['lname'] }}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ i['place'] }}</h5>
+                    <p class="card-text"><strong>Phone:</strong> {{ i['phone'] }}</p>
+                    <p class="card-text"><strong>Email:</strong> {{ i['email'] }}</p>
+                    <p class="card-text"><strong>Gender:</strong> {{ i['gender'] }}</p>
+                    <a href="/send_report?id={{ i['user_id'] }}">Report</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</center>
+
+<br><br><br><br><br>
+{% include 'footer.html' %}

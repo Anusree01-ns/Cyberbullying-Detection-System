@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background-image: url('static/viewuser.jpg');
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .card-deck {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        .card {
+            margin-bottom: 20px;
+            width: 18rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background-color: #1b1c1c;
+            color: rgb(245, 237, 237);
+            text-align: center;
+            padding: 15px;
+        }
+        .card-body {
+            background-color: #e4e8ec;
+            padding: 20px;
+        }
+        .card-footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        .card-title {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+        .white-text {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    {% include 'cybercell_header.html' %}
+    
+    <br><br><br><br><br>
+    
+    <center>
+        <h1 class="white-text"><b>VIEW USERS</b></h1>
+        <br><br>
+        
+        <div class="container">
+            <div class="card-deck">
+                {% for i in data['view'] %}
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">{{ i['fname'] }} {{ i['lname'] }}</h5>
+                    </div>
+                    
+                    <div class="card-body">
+                        <p><strong>Place:</strong> {{ i['place'] }}</p>
+                        <p><strong>Phone:</strong> {{ i['phone'] }}</p>
+                        <p><strong>Email:</strong> {{ i['email'] }}</p>
+                        <p><strong>Gender:</strong> {{ i['gender'] }}</p>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <!-- Removed "Active User" text -->
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </center>
+    
+    <br><br><br><br><br>
+    
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,132 @@
+{% include 'public_header.html' %}
+
+<style>
+    body {
+        background-image: url("static/images/loginf.webp");
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    .form-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .user-form {
+        width: 100%;
+        max-width: 450px;
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .user-form h1 {
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .user-form table {
+        width: 100%;
+    }
+
+    .user-form th {
+        text-align: left;
+        padding-bottom: 10px;
+        color: black;
+        font-size: 14px;
+    }
+
+    .user-form td {
+        padding-bottom: 10px;
+    }
+
+    .user-form .form-control {
+        width: 100%;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .user-form .form-control[type="radio"] {
+        width: auto;
+        margin-right: 10px;
+    }
+
+    .user-form .btn {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+    }
+
+    .user-form .btn:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="form-container">
+    <form method="post" class="user-form">
+        <h1><font color="black">USER REGISTRATION</font></h1>
+        <table>
+            <tr>
+                <th><label for="fname">First Name:</label></th>
+                <td><input type="text" class="form-control" name="fname" id="fname" required></td>
+            </tr>
+            <tr>
+                <th><label for="lname">Last Name:</label></th>
+                <td><input type="text" class="form-control" name="lname" id="lname" required></td>
+            </tr>
+            <tr>
+                <th><label for="place">Place:</label></th>
+                <td><input type="text" class="form-control" name="Place" id="place" required></td>
+            </tr>
+            <tr>
+                <th><label for="phone">Phone:</label></th>
+                <td><input type="number" class="form-control" name="phone" id="phone" required></td>
+            </tr>
+            <tr>
+                <th><label for="gmail">Email:</label></th>
+                <td><input type="email" class="form-control" name="gmail" id="gmail" required></td>
+            </tr>
+            <tr>
+                <th>Gender:</th>
+                <td>
+                    <label><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Others"> Others</label>
+                </td>
+            </tr>
+            <tr>
+                <th><label for="username">Username:</label></th>
+                <td><input type="text" class="form-control" name="username" id="username" required></td>
+            </tr>
+            <tr>
+                <th><label for="password">Password:</label></th>
+                <td><input type="password" class="form-control" name="password" id="password" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center;">
+                    <input type="submit" class="btn" name="submit" value="Register">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+{% include 'footer.html' %}

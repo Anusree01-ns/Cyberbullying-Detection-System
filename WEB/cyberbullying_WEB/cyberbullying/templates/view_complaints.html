@@ -1,0 +1,94 @@
+{% include 'admin_header.html' %}
+<br><br><br>
+<style>
+    body {
+        background-image: url(static/viewuser.jpg);
+        background-size: cover;
+        background-position: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        padding: 40px;
+    }
+    .card {
+        background: linear-gradient(145deg, #f8f9fa, #e3e4e8); /* Soft gradient background */
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease-in-out;
+        overflow: hidden;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card-header {
+        background-color: #6e89ad; /* Purple header */
+        color: white;
+        padding: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: center;
+        border-bottom: 3px solid #fff;
+    }
+    .card-body {
+        padding: 20px;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #333;
+    }
+    .card-footer {
+        padding: 15px;
+        background-color: #ecf0f1; /* Light gray footer */
+        text-align: center;
+        border-top: 2px solid #dcdde1;
+    }
+    .btn-reply {
+        padding: 12px 25px;
+        font-size: 1.1rem;
+        background-color: #7c90d2; /* Green button */
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+    }
+    .btn-reply:hover {
+        background-color: #93cdab; /* Lighter green on hover */
+    }
+    .complaint-text, .reply-text {
+        font-weight: bold;
+        color: #555;
+    }
+    .date-text {
+        font-size: 0.9rem;
+        color: #777;
+        margin-top: 10px;
+    }
+</style>
+
+<center>
+    <h1><font color="white"><b>View Complaints</b></font></h1>
+
+    <div class="container card-container">
+        {% for i in data['view'] %}
+        <div class="card">
+            <div class="card-header">
+                User ID: {{ i['user_id'] }}
+            </div>
+            <div class="card-body">
+                <p class="complaint-text"><strong>Complaint:</strong> {{ i['complaint'] }}</p>
+                <p class="reply-text"><strong>Reply:</strong> {{ i['reply'] }}</p>
+                <p class="date-text"><strong>Date:</strong> {{ i['date'] }}</p>
+            </div>
+            <div class="card-footer">
+                <a href="/send_reply?id={{ i['complaint_id'] }}" class="btn-reply">Reply</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</center>
+
+<br><br><br><br><br>
+{% include 'footer.html' %}

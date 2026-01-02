@@ -1,0 +1,214 @@
+{% include 'admin_header.html' %}
+<br><br>
+<style>
+    body {
+        background-image: url(static/viewuser.jpg);
+    }
+    /* Modern form styling */
+    .form-container {
+        background: linear-gradient(135deg, rgba(49, 56, 96, 0.9), rgba(25, 29, 49, 0.9));
+        padding: 35px;
+        border-radius: 15px;
+        max-width: 650px;
+        margin: auto;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    .form-control {
+        background: rgba(255, 255, 255, 0.95);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        width: 100%;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus {
+        box-shadow: 0 0 0 2px #6366f1;
+        outline: none;
+    }
+    table {
+        margin: auto;
+        width: 100%;
+    }
+    th {
+        padding-right: 20px;
+        text-align: right;
+        width: 30%;
+        color: #e5e7eb;
+        font-weight: 500;
+    }
+    td {
+        padding: 8px;
+        width: 70%;
+    }
+    .btn {
+        margin: 5px;
+        transition: all 0.3s ease;
+    }
+    .btn-primary {
+        background: #6366f1;
+        border: none;
+        padding: 12px 25px;
+        color: white;
+        border-radius: 8px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+    .btn-primary:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+    }
+    .white-text {
+        color: #e5e7eb;
+    }
+    h1 {
+        color: white;
+        font-size: 2.5em;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    /* Card styling */
+    .card {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+        margin-bottom: 25px;
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .card-body {
+        padding: 25px;
+    }
+    .card-title {
+        color: #1f2937;
+        font-weight: 600;
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+    }
+    .card-text {
+        color: #4b5563;
+        margin-bottom: 12px;
+    }
+    .btn-warning {
+        background-color: #f59e0b;
+        border: none;
+        color: white;
+    }
+    .btn-warning:hover {
+        background-color: #d97706;
+    }
+    .btn-danger {
+        background-color: #ef4444;
+        border: none;
+    }
+    .btn-danger:hover {
+        background-color: #dc2626;
+    }
+</style>
+<center>
+<br><br>
+<div class="container">
+    {% if data['up'] %}
+    <div class="form-container">
+        <form method="post">
+            <table>
+                <tr>
+                    <th>name: </th>
+                    <td><input type="text" class="form-control" name="name" value="{{data['up'][0]['name']}}"></td>
+                </tr>
+                <tr>
+                    <th>email: </th>
+                    <td><input type="gmail" class="form-control" name="gmail" value="{{data['up'][0]['email']}}"></td>
+                </tr>
+                <tr>
+                    <th>phone: </th>
+                    <td><input type="number" class="form-control" name="phone" value="{{data['up'][0]['phone']}}"></td>
+                </tr>
+                <tr>
+                    <th>Registration No: </th>
+                    <td><input type="text" class="form-control" name="reg_no" value="{{ data['up'][0]['reg_no'] }}"></td>
+                </tr>
+                <tr>
+                    <th><br><br>
+                        <td><input type="submit" class="btn btn-primary" name="update" value="update"></td>
+                    </th>
+                </tr>
+            </table>
+        </form>
+    </div>
+    {% else %}
+    <h1><b>Cybercell</b></h1>
+    <div class="form-container">
+        <form method="post">
+            <table>
+                <tr>
+                    <th>name: </th>
+                    <td><input type="text" class="form-control" name="name" required id=""></td>
+                </tr>
+                <tr>
+                    <th>email: </th>
+                    <td><input type="gmail" class="form-control" name="gmail" required id=""></td>
+                </tr>
+                <tr>
+                    <th>phone: </th>
+                    <td><input type="tel" class="form-control" name="phone" id="phone" required pattern="[0-9]{10}" title="Phone number must be 10 digits"></td>
+                </tr>
+                <tr>
+                    <th>username: </th>
+                    <td>
+                        <input type="text" class="form-control" name="username" id="username"
+                               required maxlength="20" pattern="[A-Za-z0-9_]{3,20}" 
+                               title="Username must be 3-20 characters long and can only contain letters, numbers, and underscores.">
+                    </td>
+                </tr>
+                <tr>
+                    <th>password: </th>
+                    <td>
+                        <input type="password" class="form-control" name="password" id="password"  
+                               required minlength="8" maxlength="20" 
+                               pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}" 
+                               title="Password must be at least 8 characters long and include one uppercase, one lowercase, one number, and one special character."
+                               autocomplete="new-password">
+                    </td>
+                </tr>
+                <tr>
+                    <th>Registration No: </th>
+                    <td>
+                        <input type="text" class="form-control" name="reg_no" placeholder="e.g., CY-2025-001">
+                    </td>
+                </tr>
+                <tr>
+                    <th><br><br><br>
+                        <td><input type="submit" class="btn btn-primary" name="submit" id=""></td>
+                    </th>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <br><br><br>
+
+    <div class="row">
+        {% for i in data['view'] %}
+        <div class="col-md-4">
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ i['name'] }}</h5>
+                    <p class="card-text"><strong>Email:</strong> {{ i['email'] }}</p>
+                    <p class="card-text"><strong>Phone:</strong> {{ i['phone'] }}</p>
+                    <p class="card-text"><strong>Reg No:</strong> {{ i['reg_no'] }}</p>
+                    <a href="?action=update&id={{ i['cybercell_id'] }}" class="btn btn-warning">Update</a>
+                    <a href="?action=delete&id={{ i['cybercell_id'] }}" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+</div>
+</center>
+<br><br><br><br><br>
+{% include 'footer.html' %}
